@@ -1,204 +1,82 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المنتجات | Velvet - المعمول والشوكولاتة</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتجات | Velvet</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.jpg" alt="شعار متجر Velvet" class="brand-logo" />
+        <span class="brand-name">Velvet</span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="products.html" class="nav-link active">المنتجات</a>
+        <a href="occasions.html" class="nav-link">المناسبات والهدايا</a>
+        <a href="contact.html" class="nav-link">التواصل ونقاط البيع</a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="navbar">
-        <div class="container nav-content">
-            <a href="index.html" class="logo">
-                <img src="images/logo.jpg" alt="شعار Velvet" class="nav-logo-img">
-                <span>Velvet | فيلفيت</span>
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
-            <nav>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">الرئيسية</a></li>
-                    <li><a href="products.html" class="active">المنتجات</a></li>
-                    <li><a href="occasions.html">المناسبات والهدايا</a></li>
-                    <li><a href="contact.html">نقاط البيع والتواصل</a></li>
-                </ul>
-            </nav>
+  <main class="main-content">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="section-title">منتجات Velvet</h1>
+        <p class="section-subtitle">اختاري القسم لعرض أصناف المعمول أو الشوكولاتة المتوفرة.</p>
+        <div class="filter-bar" role="group" aria-label="فلترة المنتجات">
+          <button type="button" class="filter-btn active" data-category="all">الكل</button>
+          <button type="button" class="filter-btn" data-category="maamoul">المعمول</button>
+          <button type="button" class="filter-btn" data-category="chocolate">الشوكولاتة</button>
         </div>
-    </header>
-
-    <section class="page-banner">
-        <div class="container">
-            <h1>قائمة المنتجات</h1>
-            <p>اختر القسم، حدد الوزن أو الحجم المطلوب، وأرسل طلبك مباشرة عبر واتساب</p>
-        </div>
+      </div>
     </section>
 
     <section class="products-section">
-        <div class="container">
-            <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">جميع المنتجات</button>
-                <button class="filter-btn" data-filter="maamoul">قسم المعمول</button>
-                <button class="filter-btn" data-filter="chocolate">قسم الشوكولاتة</button>
-            </div>
+      <div class="container">
+        <div class="cards-grid" id="productsGrid">
+          <article class="card product-card" data-category="maamoul">
+            <span class="tag">المعمول</span>
+            <h3>معمول التمر الفاخر</h3>
+            <p>معمول هش بقوام متوازن وحشوة تمر مختارة للضيافة اليومية والمناسبات.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="معمول التمر الفاخر">طلب عبر واتساب</button>
+          </article>
 
-            <div class="products-grid" id="productsContainer">
-                <div class="product-card" data-category="maamoul">
-                    <div class="card-badge">الأكثر طلباً</div>
-                    <h3>معمول التمر الفاخر</h3>
-                    <p class="desc">عجينة هشة تذوب في الفم محشوة بأجود أنواع التمر الفاخر المنقى بعناية.</p>
-                    <div class="prices">
-                        <div class="price-row">
-                            <span>كيلو كامل</span>
-                            <strong>14,000 ريال</strong>
-                        </div>
-                        <div class="price-row">
-                            <span>نصف كيلو</span>
-                            <strong>7,000 ريال</strong>
-                        </div>
-                    </div>
-                    <div class="order-controls">
-                        <select class="option-select">
-                            <option value="كيلو كامل (14,000 ريال)">كيلو كامل - 14,000 ريال</option>
-                            <option value="نصف كيلو (7,000 ريال)">نصف كيلو - 7,000 ريال</option>
-                        </select>
-                        <input type="number" class="qty-input" value="1" min="1" max="20">
-                    </div>
-                    <button class="btn-order order-wa-btn" data-product="معمول التمر الفاخر">اطلب عبر واتساب</button>
-                </div>
+          <article class="card product-card" data-category="maamoul">
+            <span class="tag">المعمول</span>
+            <h3>معمول الفستق والجوز</h3>
+            <p>تشكيلة معمول محشوة بالمكسرات المختارة بطابع غني ومذاق مميز.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="معمول الفستق والجوز">طلب عبر واتساب</button>
+          </article>
 
-                <div class="product-card" data-category="maamoul">
-                    <div class="card-badge healthy">خيار صحي</div>
-                    <h3>معمول الدخن الصحي</h3>
-                    <p class="desc">مذاق أصيل وفائدة عالية محضّر من دقيق الدخن الفاخر مع التمر الطبيعي.</p>
-                    <div class="prices">
-                        <div class="price-row">
-                            <span>كيلو كامل</span>
-                            <strong>17,000 ريال</strong>
-                        </div>
-                        <div class="price-row">
-                            <span>نصف كيلو</span>
-                            <strong>8,500 ريال</strong>
-                        </div>
-                    </div>
-                    <div class="order-controls">
-                        <select class="option-select">
-                            <option value="كيلو كامل (17,000 ريال)">كيلو كامل - 17,000 ريال</option>
-                            <option value="نصف كيلو (8,500 ريال)">نصف كيلو - 8,500 ريال</option>
-                        </select>
-                        <input type="number" class="qty-input" value="1" min="1" max="20">
-                    </div>
-                    <button class="btn-order order-wa-btn" data-product="معمول الدخن الصحي">اطلب عبر واتساب</button>
-                </div>
+          <article class="card product-card" data-category="chocolate">
+            <span class="tag">الشوكولاتة</span>
+            <h3>شوكولاتة Velvet الكلاسيكية</h3>
+            <p>قطع شوكولاتة مختارة بعناية مناسبة للتقديم والضيافة والهدايا.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="شوكولاتة Velvet الكلاسيكية">طلب عبر واتساب</button>
+          </article>
 
-                <div class="product-card" data-category="maamoul">
-                    <h3>معمول الحليب المحموس وجوز الهند</h3>
-                    <p class="desc">نكهة غنية ومميزة تجمع بين الحليب المحموس الذهبي وجوز الهند الفاخر.</p>
-                    <div class="prices">
-                        <div class="price-row">
-                            <span>كيلو كامل</span>
-                            <strong>13,000 ريال</strong>
-                        </div>
-                        <div class="price-row">
-                            <span>نصف كيلو</span>
-                            <strong>6,500 ريال</strong>
-                        </div>
-                    </div>
-                    <div class="order-controls">
-                        <select class="option-select">
-                            <option value="كيلو كامل (13,000 ريال)">كيلو كامل - 13,000 ريال</option>
-                            <option value="نصف كيلو (6,500 ريال)">نصف كيلو - 6,500 ريال</option>
-                        </select>
-                        <input type="number" class="qty-input" value="1" min="1" max="20">
-                    </div>
-                    <button class="btn-order order-wa-btn" data-product="معمول الحليب المحموس وجوز الهند">اطلب عبر واتساب</button>
-                </div>
-
-                <div class="product-card" data-category="chocolate">
-                    <h3>شوكولاتة بالحليب والدارك محشية</h3>
-                    <p class="desc">متوفرة بالقطعة وبوكسات الضيافة بحشوات: ماربيل، كِندر، بندق، نوتيلا، لوتس، رافايلو، بستاشيو.</p>
-                    <ul class="flavors-list">
-                        <li>حشوة ماربيل وكِندر</li>
-                        <li>شوكولاتة بالبندق والنوتيلا</li>
-                        <li>حشوة اللوتس والرافايلو</li>
-                        <li>حشوة البستاشيو الفاخرة</li>
-                    </ul>
-                    <div class="order-controls">
-                        <select class="option-select">
-                            <option value="تشكيلة حشوات منوعة">تشكيلة حشوات منوعة</option>
-                            <option value="حشوة بستاشيو">حشوة بستاشيو</option>
-                            <option value="حشوة كِندر ونوتيلا">حشوة كِندر ونوتيلا</option>
-                            <option value="حشوة لوتس ورافايلو">حشوة لوتس ورافايلو</option>
-                        </select>
-                        <input type="number" class="qty-input" value="1" min="1" max="20">
-                    </div>
-                    <button class="btn-order order-wa-btn" data-product="شوكولاتة بالحليب والدارك محشية">اطلب تشكيلتك عبر واتساب</button>
-                </div>
-
-                <div class="product-card" data-category="chocolate">
-                    <h3>شوكولاتة بالفواكه والمكسرات</h3>
-                    <p class="desc">مزيج مقرمش ومنعش من الشوكولاتة الفاخرة مع الفواكه والمكسرات المختارة.</p>
-                    <ul class="flavors-list">
-                        <li>شوكولاتة الرمان</li>
-                        <li>شوكولاتة اللوز</li>
-                        <li>شوكولاتة المكسرات المشكلة</li>
-                        <li>فراولة مغطاة بالشوكولاتة</li>
-                    </ul>
-                    <div class="order-controls">
-                        <select class="option-select">
-                            <option value="تشكيلة فواكه ومكسرات">تشكيلة فواكه ومكسرات</option>
-                            <option value="شوكولاتة الرمان">شوكولاتة الرمان</option>
-                            <option value="فراولة مغطاة بالشوكولاتة">فراولة مغطاة بالشوكولاتة</option>
-                            <option value="شوكولاتة اللوز والمكسرات">شوكولاتة اللوز والمكسرات</option>
-                        </select>
-                        <input type="number" class="qty-input" value="1" min="1" max="20">
-                    </div>
-                    <button class="btn-order order-wa-btn" data-product="شوكولاتة بالفواكه والمكسرات">اطلب تشكيلتك عبر واتساب</button>
-                </div>
-
-                <div class="product-card" data-category="chocolate">
-                    <div class="card-badge">ترند</div>
-                    <h3>شوكولاتة ترند دبي</h3>
-                    <p class="desc">الشوكولاتة الشهيرة بحشوة الكنافة المقرمشة والبستاشيو الغني.</p>
-                    <div class="prices">
-                        <div class="price-row">
-                            <span>الحجم الصغير</span>
-                            <strong>1,000 ريال</strong>
-                        </div>
-                        <div class="price-row">
-                            <span>الحجم المتوسط</span>
-                            <strong>2,500 ريال</strong>
-                        </div>
-                    </div>
-                    <div class="order-controls">
-                        <select class="option-select">
-                            <option value="الحجم الصغير (1,000 ريال)">الحجم الصغير - 1,000 ريال</option>
-                            <option value="الحجم المتوسط (2,500 ريال)">الحجم المتوسط - 2,500 ريال</option>
-                        </select>
-                        <input type="number" class="qty-input" value="1" min="1" max="20">
-                    </div>
-                    <button class="btn-order order-wa-btn" data-product="شوكولاتة ترند دبي">اطلب عبر واتساب</button>
-                </div>
-            </div>
+          <article class="card product-card" data-category="chocolate">
+            <span class="tag">الشوكولاتة</span>
+            <h3>شوكولاتة محشوة متنوعة</h3>
+            <p>نكهات متنوعة تجمع بين نعومة الشوكولاتة وحشوات مختارة بعناية.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="شوكولاتة محشوة متنوعة">طلب عبر واتساب</button>
+          </article>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <h2>Velvet | فيلفيت</h2>
-            <p>مأرب - الشارع العام - جولة سبأفون | تسليم أونلاين ونقاط بيع معتمدة</p>
-            <div class="footer-nav">
-                <a href="index.html">الرئيسية</a>
-                <a href="products.html">المنتجات</a>
-                <a href="occasions.html">المناسبات والهدايا</a>
-                <a href="contact.html">نقاط البيع والتواصل</a>
-            </div>
-            <p class="copyright">جميع الحقوق محفوظة لمتجر Velvet © 2026</p>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Velvet — مأرب، الشارع العام - جولة سبأفون ونقاط البيع المعتمدة</p>
+      <p>جميع الحقوق محفوظة © Velvet</p>
+    </div>
+  </footer>
 
-    <script src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
