@@ -1,55 +1,82 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const storePhone = "967731002177";
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتجات | Velvet</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.jpg" alt="شعار متجر Velvet" class="brand-logo" />
+        <span class="brand-name">Velvet</span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="products.html" class="nav-link active">المنتجات</a>
+        <a href="occasions.html" class="nav-link">المناسبات والهدايا</a>
+        <a href="contact.html" class="nav-link">التواصل ونقاط البيع</a>
+      </nav>
+    </div>
+  </header>
 
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const productCards = document.querySelectorAll("#productsGrid .product-card");
+  <main class="main-content">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="section-title">منتجات Velvet</h1>
+        <p class="section-subtitle">اختاري القسم لعرض أصناف المعمول أو الشوكولاتة المتوفرة.</p>
+        <div class="filter-bar" role="group" aria-label="فلترة المنتجات">
+          <button type="button" class="filter-btn active" data-category="all">الكل</button>
+          <button type="button" class="filter-btn" data-category="maamoul">المعمول</button>
+          <button type="button" class="filter-btn" data-category="chocolate">الشوكولاتة</button>
+        </div>
+      </div>
+    </section>
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+    <section class="products-section">
+      <div class="container">
+        <div class="cards-grid" id="productsGrid">
+          <article class="card product-card" data-category="maamoul">
+            <span class="tag">المعمول</span>
+            <h3>معمول التمر الفاخر</h3>
+            <p>معمول هش بقوام متوازن وحشوة تمر مختارة للضيافة اليومية والمناسبات.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="معمول التمر الفاخر">طلب عبر واتساب</button>
+          </article>
 
-      const selectedCategory = btn.getAttribute("data-category");
+          <article class="card product-card" data-category="maamoul">
+            <span class="tag">المعمول</span>
+            <h3>معمول الفستق والجوز</h3>
+            <p>تشكيلة معمول محشوة بالمكسرات المختارة بطابع غني ومذاق مميز.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="معمول الفستق والجوز">طلب عبر واتساب</button>
+          </article>
 
-      productCards.forEach((card) => {
-        const cardCategory = card.getAttribute("data-category");
-        if (selectedCategory === "all" || cardCategory === selectedCategory) {
-          card.style.display = "flex";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    });
-  });
+          <article class="card product-card" data-category="chocolate">
+            <span class="tag">الشوكولاتة</span>
+            <h3>شوكولاتة Velvet الكلاسيكية</h3>
+            <p>قطع شوكولاتة مختارة بعناية مناسبة للتقديم والضيافة والهدايا.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="شوكولاتة Velvet الكلاسيكية">طلب عبر واتساب</button>
+          </article>
 
-  const orderButtons = document.querySelectorAll(".order-btn");
+          <article class="card product-card" data-category="chocolate">
+            <span class="tag">الشوكولاتة</span>
+            <h3>شوكولاتة محشوة متنوعة</h3>
+            <p>نكهات متنوعة تجمع بين نعومة الشوكولاتة وحشوات مختارة بعناية.</p>
+            <button type="button" class="btn btn-primary order-btn" data-item="شوكولاتة محشوة متنوعة">طلب عبر واتساب</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  orderButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const itemName = button.getAttribute("data-item") || "";
-      const message = `مرحباً Velvet، أرغب بطلب:\n- الصنف: ${itemName}`;
-      const whatsappUrl = `https://wa.me/${storePhone}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, "_blank");
-    });
-  });
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Velvet — مأرب، الشارع العام - جولة سبأفون ونقاط البيع المعتمدة</p>
+      <p>جميع الحقوق محفوظة © Velvet</p>
+    </div>
+  </footer>
 
-  const customForm = document.getElementById("customOccasionForm");
-
-  if (customForm) {
-    customForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const customerName = document.getElementById("customerName").value.trim();
-      const occasionType = document.getElementById("occasionType").value;
-      const giftMessage = document.getElementById("giftMessage").value.trim();
-
-      let message = `مرحباً Velvet، لدي طلب تنسيق مناسبة خاص:\n- الاسم: ${customerName}\n- المناسبة: ${occasionType}`;
-      if (giftMessage) {
-        message += `\n- التفاصيل / عبارة الكرت: ${giftMessage}`;
-      }
-
-      const whatsappUrl = `https://wa.me/${storePhone}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, "_blank");
-    });
-  }
-});
+  <script src="js/main.js"></script>
+</body>
+</html>
